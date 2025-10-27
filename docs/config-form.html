@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Configura il tuo VPS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Configura il tuo VPS</h1>
+  </header>
+
+  <form id="configForm">
+    <label>Dominio DuckDNS: <input type="text" name="domain" required></label><br>
+    <label>Email Let’s Encrypt: <input type="email" name="email" required></label><br>
+
+    <h3>Hostnames Servizi</h3>
+    <label>Coolify: <input name="coolify_host" placeholder="coolify"></label><br>
+    <label>SemaphoreUI: <input name="semaphore_host" placeholder="semaphore"></label><br>
+    <label>Freqtrade: <input name="freqtrade_host" placeholder="freqtrade"></label><br>
+    <label>n8n: <input name="n8n_host" placeholder="n8n"></label><br>
+    <label>FOSSBilling: <input name="foss_host" placeholder="fossbilling"></label><br>
+    <label>Codium: <input name="code_host" placeholder="code"></label><br>
+
+    <h3>Volumi locali</h3>
+    <label>Volume comune: <input name="volume_shared" value="/srv/volumes/shared"></label><br>
+    <label>Coolify: <input name="vol_coolify" value="/srv/volumes/coolify"></label><br>
+    <label>n8n: <input name="vol_n8n" value="/srv/volumes/n8n"></label><br>
+
+    <h3>Keycloak</h3>
+    <label>Abilita Keycloak: <input type="checkbox" name="keycloak_enabled"></label><br>
+    <label>Hostname Keycloak: <input name="keycloak_host" placeholder="auth"></label><br>
+    <label>Admin User: <input name="keycloak_admin" value="admin"></label><br>
+    <label>Admin Password: <input type="password" name="keycloak_pass"></label><br>
+
+    <h3>Credenziali VPS</h3>
+    <label>Utente sudo: <input name="sudo_user" value="devops"></label><br>
+    <label>Password: <input type="password" name="sudo_pass"></label><br>
+
+    <button type="button" onclick="saveForm()">Salva configurazione</button>
+  </form>
+
+  <p><a href="generate.html">Vai alla generazione cloud-init →</a></p>
+
+  <script src="js/form.js"></script>
+</body>
+</html>

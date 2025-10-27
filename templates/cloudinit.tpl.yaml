@@ -1,0 +1,44 @@
+#cloud-config
+# ===================================================================
+# Cloud-init template per Debian 13 - Docker + Traefik + Stack Apps
+# ===================================================================
+
+package_update: true
+package_upgrade: true
+
+users:
+  - name: {{SUDO_USER}}
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    groups: sudo, docker
+    shell: /bin/bash
+    plain_text_passwd: {{SUDO_PASS}}
+    lock_passwd: false
+    ssh_authorized_keys:
+      - ssh-rsa AAAA...  # Inserisci la tua chiave pubblica qui
+
+runcmd:
+  - apt-get update
+  - apt-get install -y docker.io docker-compose ufw
+  - systemctl enable docker
+  - systemctl start docker
+
+  # Firewall di base
+  - ufw allow 22
+  - ufw allow 80
+  - ufw allow 443
+  - ufw --force enable
+
+  # Creazione directory volumi
+  - mkdir -p /srv/volumes
+  - chown -R {{SUDO_USER}}:{{SUDO_USER}} /srv/volumes
+
+  # Copia dello stack docker
+  - cat > /srv/docker-stack.yml <<'EOF_STACK'
+{{STACK_CONTENT}}
+EOF_STACK
+
+  # Deploy stack
+  - docker-compose -f /srv/docker-stack.yml up -d
+
+  # Log completamento
+  - echo "Setup completato $(date)" >> /var/log/cloud-init.log
